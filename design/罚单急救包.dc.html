@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  ::-webkit-scrollbar { width: 0; height: 0; }
+</style>
+</helmet>
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <rect width="200" height="200" rx="36" fill="#ECE0D2"/>
+    <rect x="64" y="58" width="72" height="84" rx="12" fill="#FFFFFF" stroke="#E0734E" stroke-width="4"/>
+    <rect x="78" y="74" width="44" height="6" rx="3" fill="#EBDFD2"/>
+    <rect x="78" y="88" width="32" height="6" rx="3" fill="#EBDFD2"/>
+    <g transform="rotate(45 118 118)">
+      <rect x="98" y="108" width="40" height="20" rx="10" fill="#E0734E"/>
+      <circle cx="118" cy="118" r="6" fill="#FBEAE1"/>
+    </g>
+  </svg>
+</template>
+<div style="min-height:100vh; background:#ECE0D2; font-family:'Nunito','Noto Sans SC',sans-serif; color:#2A241F; -webkit-font-smoothing:antialiased;">
+  <div style="width:100%; max-width:440px; margin:0 auto; height:100vh; max-height:100vh; overflow:hidden; background:#FBF6F0; display:flex; flex-direction:column; box-shadow:0 0 70px rgba(70,45,20,0.14); position:relative;">
+
+    <!-- status bar -->
+    <div style="flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; padding:10px 22px 4px; font-size:13px; font-weight:700; color:#2A241F;">
+      <span>9:41</span>
+      <span style="display:flex; gap:5px; align-items:center; opacity:0.75; font-size:11px;">●●● ▮▮▮ ▮</span>
+    </div>
+
+    <!-- ============ HOME ============ -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:0 0 auto; padding:8px 22px 14px;">
+      <div style="display:flex; align-items:center; gap:11px;">
+        <div style="width:42px; height:42px; border-radius:13px; background:#E0734E; display:flex; align-items:center; justify-content:center; font-size:22px; box-shadow:0 6px 14px rgba(224,115,78,0.32);">🩹</div>
+        <div>
+          <div style="font-size:19px; font-weight:800; letter-spacing:-0.3px;">罚单急救包</div>
+          <div style="font-size:11.5px; font-weight:600; color:#A0948A; letter-spacing:0.3px;">Traffic Ticket First Aid</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1; overflow-y:auto; padding:4px 18px 18px;">
+      <!-- disclaimer -->
+      <div style="background:#FBEAE1; border:1px solid #F3CDB9; border-radius:16px; padding:13px 15px; display:flex; gap:11px; align-items:flex-start; margin-bottom:18px;">
+        <span style="font-size:17px; line-height:1.2;">⚖️</span>
+        <div style="font-size:12.5px; line-height:1.6; color:#6E4A38;">
+          这是<b style="color:#B5512F;">法律信息与法庭准备工具，不是法律建议</b>，也不构成律师—当事人关系。具体案件请咨询持照律师。你的照片仅用于本次分析，<b>不会被存储</b>。
+        </div>
+      </div>
+
+      <!-- upload card -->
+      <div style="font-size:13px; font-weight:700; color:#8C8178; margin:0 4px 9px;">上传你的罚单 · Upload citation</div>
+      <div style="background:#FFFFFF; border:1px solid #EFE6DC; border-radius:20px; padding:16px; box-shadow:0 4px 18px rgba(80,55,30,0.05); margin-bottom:18px;">
+        <div style="display:flex; gap:14px; align-items:center;">
+          <div style="flex:0 0 78px; height:98px; border-radius:13px; background:repeating-linear-gradient(135deg,#F3E9DF 0 9px,#FBF6F0 9px 18px); border:1px solid #EBDFD2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; position:relative;">
+            <span style="font-size:21px;">📄</span>
+            <span style="font-size:8.5px; font-family:ui-monospace,monospace; color:#A89A8C; text-align:center; line-height:1.3;">citation<br>photo</span>
+          </div>
+          <div style="flex:1;">
+            <div style="display:inline-flex; align-items:center; gap:5px; background:#E7F1EC; color:#3F7A62; font-size:11px; font-weight:700; padding:4px 9px; border-radius:20px; margin-bottom:7px;">✓ 已识别 Scanned</div>
+            <div style="font-size:13px; font-weight:700; line-height:1.4;">citation_atlanta.jpg</div>
+            <div style="font-size:11.5px; color:#A0948A; margin-top:2px;">City of Atlanta Municipal Court</div>
+            <div style="display:flex; gap:7px; margin-top:11px;">
+              <div style="flex:1; text-align:center; font-size:11px; font-weight:700; color:#8C8178; border:1px solid #EAE0D5; border-radius:9px; padding:6px 0;">重拍</div>
+              <div style="flex:1; text-align:center; font-size:11px; font-weight:700; color:#8C8178; border:1px solid #EAE0D5; border-radius:9px; padding:6px 0;">手动输入</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- extracted info -->
+      <div style="font-size:13px; font-weight:700; color:#8C8178; margin:0 4px 9px;">识别到的信息 · Extracted info</div>
+      <div style="background:#FFFFFF; border:1px solid #EFE6DC; border-radius:20px; padding:4px 16px; box-shadow:0 4px 18px rgba(80,55,30,0.05); margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-bottom:1px solid #F4ECE2;"><span style="font-size:12.5px; color:#A0948A; font-weight:600;">州 State</span><span style="font-size:13.5px; font-weight:700;">Georgia (GA)</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-bottom:1px solid #F4ECE2;"><span style="font-size:12.5px; color:#A0948A; font-weight:600;">法院 Court</span><span style="font-size:13.5px; font-weight:700;">Atlanta Municipal</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 0; border-bottom:1px solid #F4ECE2;"><span style="font-size:12.5px; color:#A0948A; font-weight:600;">违章 Violation</span><span style="font-size:13px; font-weight:700; text-align:right;">超速 22 mph<br><span style="font-size:11px; color:#A0948A; font-weight:600;">67 in a 45 · §40‑6‑181</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-bottom:1px solid #F4ECE2;"><span style="font-size:12.5px; color:#A0948A; font-weight:600;">开庭日 Court date</span><span style="font-size:13.5px; font-weight:700;">2026‑07‑15 · 9:00 AM</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-bottom:1px solid #F4ECE2;"><span style="font-size:12.5px; color:#A0948A; font-weight:600;">罚款 Fine</span><span style="font-size:13.5px; font-weight:700;">≈ $235</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-bottom:1px solid #F4ECE2;"><span style="font-size:12.5px; color:#A0948A; font-weight:600;">须出庭 Must appear</span><span style="font-size:13px; font-weight:700; color:#B5512F;">是 Yes</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:11px 0;"><span style="font-size:12.5px; color:#A0948A; font-weight:600;">既往记录 Prior</span><span style="font-size:13.5px; font-weight:700;">无 None</span></div>
+      </div>
+
+      <!-- goal -->
+      <div style="font-size:13px; font-weight:700; color:#8C8178; margin:0 4px 9px;">你的目标 · Your goal</div>
+      <div style="background:#E7F1EC; border:1px solid #CFE6DA; border-radius:18px; padding:13px 15px; display:flex; gap:10px; align-items:center; margin-bottom:6px;">
+        <span style="font-size:17px;">🎯</span>
+        <div style="font-size:13px; font-weight:700; color:#3F7A62; line-height:1.5;">尽量<b>减少记分和保险上涨</b>，用最低成本处理这张罚单</div>
+      </div>
+    </div>
+
+    <!-- action bar -->
+    <div style="flex:0 0 auto; padding:13px 18px calc(13px + env(safe-area-inset-bottom)); background:linear-gradient(to top,#FBF6F0 70%,rgba(251,246,240,0)); border-top:1px solid #F0E7DD;">
+      <div onClick="{{ startAnalyze }}" style="background:#E0734E; color:#fff; text-align:center; font-size:16px; font-weight:800; padding:16px; border-radius:16px; cursor:pointer; box-shadow:0 8px 20px rgba(224,115,78,0.34);" style-active="transform:scale(0.98)">用中文分析这张罚单 →</div>
+      <div style="text-align:center; font-size:10.5px; color:#B0A498; margin-top:8px;">🔒 照片仅用于本次分析，不会被存储</div>
+    </div>
+    </sc-if>
+
+    <!-- ============ ANALYSIS ============ -->
+    <sc-if value="{{ isAnalysis }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:8px 18px 12px;">
+      <div onClick="{{ goHome }}" style="width:36px; height:36px; border-radius:11px; background:#FFFFFF; border:1px solid #EFE6DC; display:flex; align-items:center; justify-content:center; font-size:16px; cursor:pointer; color:#8C8178;">←</div>
+      <div>
+        <div style="font-size:17px; font-weight:800; letter-spacing:-0.3px;">分析结果 Analysis</div>
+        <div style="font-size:11px; font-weight:600; color:#A0948A;">Atlanta · 超速 Speeding</div>
+      </div>
+    </div>
+
+    <div style="flex:1; overflow-y:auto; padding:4px 18px 18px;">
+      <!-- stage stepper -->
+      <div style="background:#FFFFFF; border:1px solid #EFE6DC; border-radius:18px; padding:15px 16px; box-shadow:0 4px 18px rgba(80,55,30,0.05); margin-bottom:16px;">
+        <div style="font-size:12px; font-weight:700; color:#8C8178; margin-bottom:13px;">你现在在哪一步 · Where you are</div>
+        <div style="display:flex; align-items:flex-start; gap:0;">
+          <div style="flex:1; text-align:center;"><div style="width:26px; height:26px; margin:0 auto; border-radius:50%; background:#5F9B82; color:#fff; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center;">✓</div><div style="font-size:10px; font-weight:700; color:#5F9B82; margin-top:6px;">收到罚单</div></div>
+          <div style="flex:0 0 18px; height:2px; background:#E0734E; margin-top:13px;"></div>
+          <div style="flex:1; text-align:center;"><div style="width:26px; height:26px; margin:0 auto; border-radius:50%; background:#E0734E; color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px #FBEAE1;">2</div><div style="font-size:10px; font-weight:800; color:#B5512F; margin-top:6px;">决定如何应对</div></div>
+          <div style="flex:0 0 18px; height:2px; background:#EBDFD2; margin-top:13px;"></div>
+          <div style="flex:1; text-align:center;"><div style="width:26px; height:26px; margin:0 auto; border-radius:50%; background:#F1E8DD; color:#B0A498; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center;">3</div><div style="font-size:10px; font-weight:700; color:#B0A498; margin-top:6px;">出庭 / 缴费</div></div>
+          <div style="flex:0 0 18px; height:2px; background:#EBDFD2; margin-top:13px;"></div>
+          <div style="flex:1; text-align:center;"><div style="width:26px; height:26px; margin:0 auto; border-radius:50%; background:#F1E8DD; color:#B0A498; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center;">4</div><div style="font-size:10px; font-weight:700; color:#B0A498; margin-top:6px;">结案</div></div>
+        </div>
+      </div>
+
+      <!-- M1 summary -->
+      <div style="display:flex; align-items:center; gap:8px; margin:0 2px 9px;"><div style="width:22px; height:22px; border-radius:7px; background:#E0734E; color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center;">1</div><div style="font-size:14.5px; font-weight:800;">这张罚单在说什么</div></div>
+      <div style="background:#FFFFFF; border:1px solid #EFE6DC; border-radius:18px; padding:15px 16px; box-shadow:0 4px 18px rgba(80,55,30,0.05); margin-bottom:18px; font-size:13.5px; line-height:1.7; color:#4A423B;">
+        你在亚特兰大市区（Peachtree St NE）被警察以<b>超速</b>开了一张罚单：限速 45 mph 路段实测 <b>67 mph，超出 22 mph</b>，引用法条 <span style="font-family:ui-monospace,monospace; font-size:12px; background:#F4ECE2; padding:1px 5px; border-radius:5px;">O.C.G.A. §40‑6‑181</span>。因为超速幅度较大，<b style="color:#B5512F;">必须本人出庭（mandatory court appearance）</b>，不能直接网上缴费了事。
+      </div>
+
+      <!-- M2 consequences + cost -->
+      <div style="display:flex; align-items:center; gap:8px; margin:0 2px 9px;"><div style="width:22px; height:22px; border-radius:7px; background:#E0734E; color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center;">2</div><div style="font-size:14.5px; font-weight:800;">可能的影响与费用</div></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:11px;">
+        <div style="background:#FFFFFF; border:1px solid #EFE6DC; border-radius:16px; padding:14px;"><div style="font-size:11px; color:#A0948A; font-weight:700;">罚款 Fine</div><div style="font-size:22px; font-weight:800; margin-top:3px;">≈ $235</div></div>
+        <div style="background:#FFFFFF; border:1px solid #EFE6DC; border-radius:16px; padding:14px;"><div style="font-size:11px; color:#A0948A; font-weight:700;">记分 Points</div><div style="font-size:22px; font-weight:800; margin-top:3px; color:#B5512F;">3 <span style="font-size:13px; font-weight:700;">分</span></div></div>
+      </div>
+      <div style="background:#F8EFDF; border:1px solid #ECD9B6; border-radius:16px; padding:14px 15px; margin-bottom:8px; display:flex; gap:11px; align-items:flex-start;">
+        <span style="font-size:16px;">📈</span>
+        <div style="font-size:12.5px; line-height:1.6; color:#7A5E2E;"><b>保险 Insurance：</b>记分后保费预计 <b>+$300–$600 / 年</b>，影响通常持续 2–3 年。GA 一年内累计 <b>15 分</b>可能被吊销驾照。这正是很多人想<b>避免记分</b>的原因。</div>
+      </div>
+
+      <!-- M3 options -->
+      <div style="display:flex; align-items:center; gap:8px; margin:18px 2px 9px;"><div style="width:22px; height:22px; border-radius:7px; background:#E0734E; color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center;">3</div><div style="font-size:14.5px; font-weight:800;">常见处理路径</div></div>
+      <div style="font-size:11.5px; color:#A0948A; margin:-2px 2px 11px; line-height:1.5;">以下只是解释每个选项通常意味着什么，<b>不替你决定</b>。</div>
+
+      <!-- option: guilty -->
+      <div style="background:#FFFFFF; border:1px solid #EFE6DC; border-radius:16px; padding:14px 15px; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;"><div style="font-size:14px; font-weight:800;">认罪缴款 · Guilty</div><div style="font-size:10px; font-weight:800; color:#B5512F; background:#FBEAE1; padding:3px 8px; border-radius:20px;">会记分</div></div>
+        <div style="font-size:12.5px; line-height:1.6; color:#5A524A;"><b>意思：</b>承认违章，缴清罚款。最省事，但通常<b>记 3 分 + 保险上涨</b>。适合不在意保费、只想快速了结的人。</div>
+      </div>
+      <!-- option: not guilty -->
+      <div style="background:#FFFFFF; border:1px solid #EFE6DC; border-radius:16px; padding:14px 15px; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;"><div style="font-size:14px; font-weight:800;">不认罪 · Not guilty</div><div style="font-size:10px; font-weight:800; color:#7A5E2E; background:#F8EFDF; padding:3px 8px; border-radius:20px;">要开庭</div></div>
+        <div style="font-size:12.5px; line-height:1.6; color:#5A524A;"><b>意思：</b>要求正式审理，由你或律师辩护，警察需出庭作证。<b>有机会减轻或撤销</b>，但更花时间、可能需律师费。</div>
+      </div>
+      <!-- option: nolo (highlighted) -->
+      <div style="background:#EBF3EE; border:1.5px solid #9CCBB4; border-radius:16px; padding:14px 15px; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;"><div style="font-size:14px; font-weight:800; color:#2F6B52;">不抗辩 · Nolo contendere</div><div style="font-size:10px; font-weight:800; color:#3F7A62; background:#D6EADF; padding:3px 8px; border-radius:20px;">值得了解</div></div>
+        <div style="font-size:12.5px; line-height:1.6; color:#3C5C4D;"><b>意思：</b>不认罪也不辩护，但接受处罚。在<b>佐治亚</b>，符合条件的司机<b>每 5 年可用一次 nolo，常可避免记分</b>（仍需缴罚款）。<br><span style="color:#B5512F; font-weight:700;">⚠ 是否适用要向法院确认</span>，并非人人都能用。</div>
+      </div>
+      <!-- option: defensive driving -->
+      <div style="background:#FFFFFF; border:1px solid #EFE6DC; border-radius:16px; padding:14px 15px; margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;"><div style="font-size:14px; font-weight:800;">安全驾驶课 · Defensive driving</div><div style="font-size:10px; font-weight:800; color:#3F7A62; background:#E7F1EC; padding:3px 8px; border-radius:20px;">可减分</div></div>
+        <div style="font-size:12.5px; line-height:1.6; color:#5A524A;"><b>意思：</b>完成 GA 认证的安全驾驶课程，可向 DDS 申请<b>减最多 3 分</b>（每 5 年一次）。常与上面的选项配合使用。</div>
+      </div>
+
+      <!-- M4 checklist -->
+      <div style="display:flex; align-items:center; gap:8px; margin:18px 2px 9px;"><div style="width:22px; height:22px; border-radius:7px; background:#E0734E; color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center;">4</div><div style="font-size:14.5px; font-weight:800;">上庭前准备清单</div><div style="margin-left:auto; font-size:12px; font-weight:800; color:#5F9B82;">{{ checklistDone }}/{{ checklistTotal }}</div></div>
+      <div style="background:#FFFFFF; border:1px solid #EFE6DC; border-radius:18px; padding:6px 14px; box-shadow:0 4px 18px rgba(80,55,30,0.05); margin-bottom:18px;">
+        <sc-for list="{{ checklist }}" as="item" hint-placeholder-count="5">
+          <div onClick="{{ item.onClick }}" style="display:flex; gap:12px; align-items:flex-start; padding:12px 2px; border-bottom:1px solid #F4ECE2; cursor:pointer;">
+            <sc-if value="{{ item.done }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:0 0 22px; height:22px; border-radius:7px; background:#5F9B82; color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; margin-top:1px;">✓</div>
+            </sc-if>
+            <sc-if value="{{ item.notDone }}" hint-placeholder-val="{{ true }}">
+              <div style="flex:0 0 22px; height:22px; border-radius:7px; background:#FBF6F0; border:1.5px solid #DFD3C5; margin-top:1px;"></div>
+            </sc-if>
+            <div style="flex:1;">
+              <div style="font-size:13px; font-weight:700; line-height:1.5; color:#3A332D;">{{ item.text }}</div>
+              <div style="font-size:11px; color:#A0948A; font-weight:600; margin-top:1px;">{{ item.en }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- M5 questions to ask -->
+      <div style="display:flex; align-items:center; gap:8px; margin:0 2px 9px;"><div style="width:22px; height:22px; border-radius:7px; background:#E0734E; color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center;">5</div><div style="font-size:14.5px; font-weight:800;">想问法院的问题</div></div>
+      <div style="background:#FFFFFF; border:1px solid #EFE6DC; border-radius:18px; padding:14px 16px; box-shadow:0 4px 18px rgba(80,55,30,0.05); margin-bottom:14px; font-size:13px; line-height:1.9; color:#4A423B;">
+        💬 我是否符合 <b>nolo</b> 的条件？<i style="color:#A0948A; font-style:normal; font-size:11px;">Am I eligible for nolo?</i><br>
+        💬 能否参加<b>安全驾驶课减分</b>？<i style="color:#A0948A; font-style:normal; font-size:11px;">Defensive driving option?</i><br>
+        💬 罚款可以<b>分期</b>吗？<i style="color:#A0948A; font-style:normal; font-size:11px;">Is a payment plan possible?</i>
+      </div>
+
+      <div style="text-align:center; font-size:10.5px; color:#B0A498; line-height:1.6; padding:0 10px;">⚖️ 以上为一般法律信息，非法律建议，不构成律师—当事人关系。具体情况请咨询持照律师。</div>
+    </div>
+
+    <div style="flex:0 0 auto; padding:13px 18px calc(13px + env(safe-area-inset-bottom)); background:linear-gradient(to top,#FBF6F0 70%,rgba(251,246,240,0)); border-top:1px solid #F0E7DD;">
+      <div onClick="{{ goCoach }}" style="background:#2A241F; color:#fff; text-align:center; font-size:15.5px; font-weight:800; padding:16px; border-radius:16px; cursor:pointer; box-shadow:0 8px 20px rgba(42,36,31,0.26); display:flex; align-items:center; justify-content:center; gap:8px;" style-active="transform:scale(0.98)">🎭 进入 5 分钟法庭模拟 →</div>
+    </div>
+    </sc-if>
+
+    <!-- ============ COURT COACH ============ -->
+    <sc-if value="{{ isCoach }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:8px 18px 12px;">
+      <div onClick="{{ goAnalysis }}" style="width:36px; height:36px; border-radius:11px; background:#FFFFFF; border:1px solid #EFE6DC; display:flex; align-items:center; justify-content:center; font-size:16px; cursor:pointer; color:#8C8178;">←</div>
+      <div style="flex:1;">
+        <div style="font-size:17px; font-weight:800; letter-spacing:-0.3px;">法庭模拟练习</div>
+        <div style="font-size:11px; font-weight:600; color:#A0948A;">Court Practice · 这是练习，不是真实庭审</div>
+      </div>
+      <div onClick="{{ restartCoach }}" style="font-size:11px; font-weight:700; color:#8C8178; border:1px solid #EAE0D5; border-radius:9px; padding:7px 11px; cursor:pointer;">重来</div>
+    </div>
+
+    <div style="flex:1; overflow-y:auto; padding:8px 16px 18px; background:#F4ECE2;">
+      <div style="text-align:center; font-size:11px; color:#A0948A; font-weight:600; margin:4px 0 14px; line-height:1.6;">🏛️ 你正在练习一次亚特兰大交通法庭的 hearing。<br>AI 扮演法庭人员，气泡里有中文实时提示。</div>
+
+      <sc-for list="{{ feed }}" as="m" hint-placeholder-count="2">
+        <!-- official message -->
+        <sc-if value="{{ m.isOfficial }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-bottom:14px; animation:fadeUp 0.3s ease;">
+            <div style="display:flex; align-items:center; gap:7px; margin-bottom:5px;"><div style="width:24px; height:24px; border-radius:8px; background:#2A241F; color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center;">🧑‍⚖️</div><span style="font-size:11px; font-weight:800; color:#7A6F64;">{{ m.role }}</span></div>
+            <div style="background:#FFFFFF; border:1px solid #E9DFD3; border-radius:4px 16px 16px 16px; padding:12px 14px; font-size:13.5px; font-weight:700; line-height:1.55; color:#2A241F; box-shadow:0 2px 8px rgba(80,55,30,0.06);">{{ m.en }}</div>
+            <div style="background:#FBEAE1; border-radius:12px; padding:9px 12px; font-size:12px; line-height:1.6; color:#6E4A38; margin-top:6px; margin-left:14px;">💡 {{ m.zh }}</div>
+          </div>
+        </sc-if>
+        <!-- hint -->
+        <sc-if value="{{ m.isHint }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center; margin-bottom:14px; animation:fadeUp 0.3s ease;"><span style="display:inline-block; background:#E7F1EC; color:#3F7A62; font-size:11.5px; font-weight:700; line-height:1.6; padding:8px 14px; border-radius:14px; max-width:90%;">📌 {{ m.zh }}</span></div>
+        </sc-if>
+        <!-- hint big -->
+        <sc-if value="{{ m.isHintBig }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#FFF6EF; border:1.5px dashed #E8B999; border-radius:16px; padding:14px 15px; margin-bottom:14px; white-space:pre-line; font-size:12.5px; line-height:1.75; color:#7A4E36; animation:fadeUp 0.3s ease;">{{ m.zh }}</div>
+        </sc-if>
+        <!-- user -->
+        <sc-if value="{{ m.isUser }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; justify-content:flex-end; margin-bottom:14px; animation:fadeUp 0.3s ease;"><div style="background:#E0734E; color:#fff; border-radius:16px 4px 16px 16px; padding:11px 14px; font-size:13.5px; font-weight:700; line-height:1.5; max-width:82%; box-shadow:0 3px 10px rgba(224,115,78,0.28);">{{ m.label }}</div></div>
+        </sc-if>
+      </sc-for>
+    </div>
+
+    <!-- control bar -->
+    <div style="flex:0 0 auto; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:#FBF6F0; border-top:1px solid #EFE6DC;">
+      <sc-if value="{{ control.isContinue }}" hint-placeholder-val="{{ true }}">
+        <div onClick="{{ control.onClick }}" style="background:#2A241F; color:#fff; text-align:center; font-size:14.5px; font-weight:800; padding:14px; border-radius:14px; cursor:pointer;" style-active="transform:scale(0.98)">{{ control.label }}</div>
+      </sc-if>
+      <sc-if value="{{ control.isChoice }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:11.5px; font-weight:800; color:#8C8178; margin:0 4px 9px; text-align:center;">{{ control.prompt }}</div>
+        <sc-for list="{{ control.options }}" as="opt" hint-placeholder-count="2">
+          <div onClick="{{ opt.onClick }}" style="background:#FFFFFF; border:1.5px solid #E9DFD3; border-radius:13px; padding:11px 13px; margin-bottom:8px; cursor:pointer;" style-active="transform:scale(0.99)" style-hover="border-color:#E0734E">
+            <div style="font-size:13px; font-weight:700; line-height:1.45; color:#2A241F;">{{ opt.label }}</div>
+            <div style="font-size:11px; color:#A0948A; font-weight:600; margin-top:3px;">{{ opt.note }}</div>
+          </div>
+        </sc-for>
+      </sc-if>
+      <sc-if value="{{ control.isDone }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center; padding:4px 0 10px;"><div style="font-size:15px; font-weight:800; color:#3F7A62;">🎉 练习完成！</div><div style="font-size:11.5px; color:#A0948A; margin-top:4px; line-height:1.5;">你已经走完一次完整的 hearing 流程。<br>真实庭审请向法院或律师确认细节。</div></div>
+        <div style="display:flex; gap:9px;">
+          <div onClick="{{ restartCoach }}" style="flex:1; text-align:center; background:#FFFFFF; border:1.5px solid #E9DFD3; color:#2A241F; font-size:13.5px; font-weight:800; padding:13px; border-radius:13px; cursor:pointer;">再练一次</div>
+          <div onClick="{{ goHome }}" style="flex:1; text-align:center; background:#E0734E; color:#fff; font-size:13.5px; font-weight:800; padding:13px; border-radius:13px; cursor:pointer;">返回首页</div>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- loading overlay -->
+    <sc-if value="{{ analyzing }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; inset:0; background:rgba(251,246,240,0.96); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; z-index:50;">
+        <div style="width:46px; height:46px; border:4px solid #F3CDB9; border-top-color:#E0734E; border-radius:50%; animation:spin 0.8s linear infinite;"></div>
+        <div style="text-align:center;">
+          <div style="font-size:15px; font-weight:800; color:#B5512F;">正在用中文解读你的罚单…</div>
+          <div style="font-size:12px; color:#A0948A; margin-top:5px; line-height:1.6;">识别违章条款 · 整理处理路径 · 生成准备清单</div>
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:440,&quot;height&quot;:880}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'home',
+    analyzing: false,
+    revealed: 1,
+    choices: {},
+    checklist: [
+      { id:'c1', text:'带好罚单原件和驾照', en:'Bring citation + driver\u2019s license', done:false },
+      { id:'c2', text:'提前确认开庭时间地点，预留交通时间', en:'Confirm court time & location, leave early', done:false },
+      { id:'c3', text:'想清楚你要练习的答辩（用本App模拟）', en:'Decide the plea you\u2019ll practice', done:false },
+      { id:'c4', text:'准备整洁正式的着装', en:'Dress neatly and respectfully', done:false },
+      { id:'c5', text:'准备缴款方式（现金 / 卡）', en:'Bring a payment method', done:false },
+      { id:'c6', text:'如需要，提前联系检察官 / 公设辩护人', en:'Contact solicitor / public defender if needed', done:false },
+    ],
+  };
+
+  beats = [
+    { type:'official', role:'\u4e66\u8bb0\u5458 Clerk', en:'Calling case TR\u20114471 \u2014 The City of Atlanta versus the defendant. Please come forward.', zh:'\u4e66\u8bb0\u5458\u5728\u53eb\u4f60\u7684\u6848\u53f7\u3002\u542c\u5230\u65f6\u8d77\u8eab\uff0c\u8d70\u5230\u88ab\u544a\u5e2d\uff08podium\uff09\u7ad9\u597d\u3002' },
+    { type:'hint', zh:'\u8fdb\u6cd5\u5ead\u5148\u5173\u624b\u673a\u3001\u8131\u5e3d\u3002\u8f6e\u5230\u4f60\u65f6\u5b89\u9759\u8d70\u5230\u524d\u9762\uff0c\u9762\u5411\u6cd5\u5b98\u3002' },
+    { type:'official', role:'\u6cd5\u5b98 Judge', en:'Good morning. You\u2019re charged with speeding \u2014 67 in a 45 zone, 22 over the limit. Do you understand the charge?', zh:'\u6cd5\u5b98\u5728\u786e\u8ba4\u4f60\u662f\u5426\u542c\u61c2\u6307\u63a7\u3002\u8fd9\u4e00\u6b65\u53ea\u662f\u786e\u8ba4\uff0c\u4e0d\u662f\u8ba9\u4f60\u8ba4\u7f6a\u3002' },
+    { type:'choice', prompt:'\u4f60\u4f1a\u600e\u4e48\u56de\u7b54\uff1f', options:[
+      { label:'Yes, Your Honor.\uff08\u662f\u7684\uff0c\u6cd5\u5b98\u5927\u4eba\uff09', note:'\u6700\u5e38\u89c1\u3001\u6700\u7a33\u59a5\u7684\u56de\u7b54\u3002' },
+      { label:'Could you repeat that, please?\uff08\u80fd\u518d\u8bf4\u4e00\u904d\u5417\uff09', note:'\u6ca1\u542c\u6e05\u65f6\u53ef\u4ee5\u793c\u8c8c\u8bf7\u6c42\u91cd\u590d\uff0c\u5b8c\u5168\u6ca1\u95ee\u9898\u3002' },
+    ]},
+    { type:'official', role:'\u6cd5\u5b98 Judge', en:'How do you plead \u2014 guilty, not guilty, or nolo contendere?', zh:'\u5173\u952e\u4e00\u6b65\uff1a\u6cd5\u5b98\u5728\u95ee\u4f60\u7684\u201c\u7b54\u8fa9\u201d\u3002\u4e0b\u9762\u89e3\u91ca\u8fd9\u4e09\u4e2a\u8bcd\u5206\u522b\u610f\u5473\u7740\u4ec0\u4e48 \u2b07' },
+    { type:'hint-big', zh:'guilty / \u8ba4\u7f6a\uff1a\u627f\u8ba4\u8fdd\u7ae0\uff0c\u901a\u5e38\u5f53\u573a\u7f5a\u6b3e\u5e76\u8bb0\u5206\u3002\nnot guilty / \u4e0d\u8ba4\u7f6a\uff1a\u8981\u6c42\u5f00\u5ead\u5ba1\u7406\uff0c\u7531\u4f60\u6216\u5f8b\u5e08\u8fa9\u62a4\u3002\nnolo contendere / \u4e0d\u6297\u8fa9\uff1a\u4e0d\u8ba4\u7f6a\u4e5f\u4e0d\u8fa9\u62a4\uff0c\u4f46\u63a5\u53d7\u5904\u7f5a\u3002\u5728\u4f50\u6cbb\u4e9a\uff0c\u7b26\u5408\u6761\u4ef6\u8005\u6bcf 5 \u5e74\u53ef\u7528\u4e00\u6b21\uff0c\u5e38\u53ef\u907f\u514d\u8bb0\u5206\u3002\n\uff08\u4ee5\u4e0a\u53ea\u662f\u89e3\u91ca\uff0c\u4e0d\u66ff\u4f60\u51b3\u5b9a\u3002\uff09' },
+    { type:'choice', prompt:'\u7ec3\u4e60\uff1a\u4f60\u60f3\u8bd5\u7740\u600e\u4e48\u7b54\u8fa9\uff1f', options:[
+      { label:'I\u2019d like to plead nolo contendere, Your Honor.', note:'\u4f60\u60f3\u4e86\u89e3 nolo \u80fd\u5426\u5e2e\u4f60\u907f\u514d\u8bb0\u5206\u3002' },
+      { label:'Not guilty, Your Honor.', note:'\u4f60\u60f3\u4fdd\u7559\u5f00\u5ead\u8fa9\u62a4\u7684\u6743\u5229\u3002' },
+      { label:'May I ask a question first, Your Honor?', note:'\u4e0d\u786e\u5b9a\u65f6\uff0c\u53ef\u4ee5\u5148\u8bf7\u6c42\u5411\u6cd5\u9662\u786e\u8ba4\u3002' },
+    ]},
+    { type:'hint', zh:'\u672c\u6b21\u7ec3\u4e60\u6211\u4eec\u8d70 nolo \u8fd9\u6761\u8def\uff0c\u770b\u770b\u6cd5\u5ead\u63a5\u4e0b\u6765\u4f1a\u600e\u4e48\u8d70\u3002' },
+    { type:'official', role:'\u68c0\u5bdf\u5b98 Solicitor', en:'Your Honor, the State has no objection to a nolo plea. The defendant has no prior citations.', zh:'\u68c0\u5bdf\u5b98\uff08solicitor\uff09\u8868\u793a\u4e0d\u53cd\u5bf9\u3002\u4f60\u4e4b\u524d\u6ca1\u6709\u8fdd\u7ae0\u8bb0\u5f55\uff0c\u8fd9\u901a\u5e38\u6709\u5e2e\u52a9\u3002' },
+    { type:'official', role:'\u6cd5\u5b98 Judge', en:'I\u2019ll accept the nolo plea. The fine is $235. As this is your first nolo in five years, points will be withheld from your record.', zh:'\u6cd5\u5b98\u63a5\u53d7\u4e86 nolo\uff1a\u9700\u7f34 $235 \u7f5a\u6b3e\uff0c\u4f46\u56e0\u4e3a\u662f 5 \u5e74\u5185\u9996\u6b21 nolo\uff0c\u8fd9\u6b21\u4e0d\u8bb0\u5206\u3002' },
+    { type:'hint', zh:'\u771f\u5b9e\u60c5\u51b5\u91cc\u89c4\u5219\u53ef\u80fd\u4e0d\u540c\u2014\u2014\u52a1\u5fc5\u5411\u6cd5\u9662\u6216\u5f8b\u5e08\u786e\u8ba4 nolo \u662f\u5426\u9002\u7528\u4e8e\u4f60\u7684\u5177\u4f53\u60c5\u51b5\u3002' },
+    { type:'official', role:'\u6cd5\u5b98 Judge', en:'You may pay the clerk on your way out. Court is adjourned for this case.', zh:'\u5ead\u5ba1\u7ed3\u675f\u3002\u5230\u4e66\u8bb0\u5458\u7a97\u53e3\u7f34\u8d39\u5373\u53ef\u3002' },
+  ];
+
+  startAnalyze = () => {
+    this.setState({ analyzing: true });
+    setTimeout(() => this.setState({ analyzing: false, screen: 'analysis' }), 1700);
+  };
+  goHome = () => this.setState({ screen: 'home' });
+  goAnalysis = () => this.setState({ screen: 'analysis' });
+  goCoach = () => this.setState({ screen: 'coach' });
+  restartCoach = () => this.setState({ revealed: 1, choices: {} });
+  advance = () => this.setState(s => ({ revealed: s.revealed + 1 }));
+  choose = (idx, i) => this.setState(s => ({ choices: { ...s.choices, [idx]: i }, revealed: idx + 1 }));
+  toggleCheck = (id) => this.setState(s => ({ checklist: s.checklist.map(c => c.id === id ? { ...c, done: !c.done } : c) }));
+
+  renderVals() {
+    const { screen, analyzing, revealed, choices } = this.state;
+
+    const feed = [];
+    for (let i = 0; i < revealed && i < this.beats.length; i++) {
+      const b = this.beats[i];
+      if (b.type === 'choice') {
+        const opt = b.options[choices[i]];
+        feed.push({ isUser: true, label: opt ? opt.label : '' });
+      } else if (b.type === 'hint') {
+        feed.push({ isHint: true, zh: b.zh });
+      } else if (b.type === 'hint-big') {
+        feed.push({ isHintBig: true, zh: b.zh });
+      } else {
+        feed.push({ isOfficial: true, role: b.role, en: b.en, zh: b.zh });
+      }
+    }
+
+    const pending = this.beats[revealed];
+    let control;
+    if (!pending) {
+      control = { isDone: true };
+    } else if (pending.type === 'choice') {
+      control = {
+        isChoice: true,
+        prompt: pending.prompt,
+        options: pending.options.map((o, i) => ({ label: o.label, note: o.note, onClick: () => this.choose(revealed, i) })),
+      };
+    } else {
+      const isHelp = pending.type === 'hint' || pending.type === 'hint-big';
+      control = { isContinue: true, onClick: this.advance, label: isHelp ? '\u770b\u770b\u600e\u4e48\u5e94\u5bf9 \u2192' : '\u7ee7\u7eed Continue \u2192' };
+    }
+
+    const checklist = this.state.checklist.map(c => ({ ...c, notDone: !c.done, onClick: () => this.toggleCheck(c.id) }));
+
+    return {
+      isHome: screen === 'home',
+      isAnalysis: screen === 'analysis',
+      isCoach: screen === 'coach',
+      analyzing,
+      startAnalyze: this.startAnalyze,
+      goHome: this.goHome,
+      goAnalysis: this.goAnalysis,
+      goCoach: this.goCoach,
+      restartCoach: this.restartCoach,
+      checklist,
+      checklistDone: this.state.checklist.filter(c => c.done).length,
+      checklistTotal: this.state.checklist.length,
+      feed,
+      control,
+    };
+  }
+}
+</script>
+</body>
+</html>
